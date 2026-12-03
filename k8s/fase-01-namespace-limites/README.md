@@ -36,11 +36,11 @@ Crear un namespace propio para el proyecto y ponerle un presupuesto de recursos 
 
 ## Listo cuando
 
-- [ ] Existe el namespace del proyecto y podés usarlo sin repetir `-n` en cada comando.
-- [ ] Reprodujiste el rechazo de un Pod por la quota y entendés por qué ocurrió.
-- [ ] Verificaste que el `LimitRange` completa los defaults en un Pod nuevo.
-- [ ] Dejaste anotado cuánta quota necesitan Postgres, la API y su pico (pensando en las fases 3 y 5).
+- [x] Existe el namespace del proyecto y podés usarlo sin repetir `-n` en cada comando.
+- [x] Reprodujiste el rechazo de un Pod por la quota y entendés por qué ocurrió.
+- [x] Verificaste que el `LimitRange` completa los defaults en un Pod nuevo.
+- [x] Dejaste anotado cuánta quota necesitan Postgres, la API y su pico (pensando en las fases 3 y 5).
 
 ## Notas y aprendizajes
 
-<!-- completar a medida que itero -->
+No olvidarme las diferencias entre los  limites del limit range y los limites declarados dentro del deployment.

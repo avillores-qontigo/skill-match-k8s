@@ -1,6 +1,6 @@
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: # TODO: nombre del namespace del proyecto
+  name: skill-match-lab
   labels:
-    # TODO: labels (ej. app.kubernetes.io/part-of: <proyecto>)
+    app.kubernetes.io/part-of: skill-match-lab

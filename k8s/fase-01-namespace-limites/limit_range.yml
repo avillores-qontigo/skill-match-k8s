@@ -1,15 +1,21 @@
 apiVersion: v1
 kind: LimitRange
 metadata:
-  name: # TODO: nombre del LimitRange
-  namespace: # TODO: namespace del proyecto
+  name: skill-match-lab-limit-range
+  namespace: skill-match-lab
 spec:
   limits:
     - type: Container
-      default:          # limits por defecto
-        cpu: # TODO
-        memory: # TODO
-      defaultRequest:   # requests por defecto
-        cpu: # TODO
-        memory: # TODO
-      # TODO (opcional): min / max / maxLimitRequestRatio
+      default:
+        cpu: "1"
+        memory: "1Gi"
+      defaultRequest:
+        cpu: "500m"
+        memory: "512Mi"
+      max:
+        cpu: "1"
+        memory: "1Gi"
+      min:
+        cpu: "500m"
+        memory: "512Mi"
+
