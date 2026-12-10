@@ -1,73 +1,66 @@
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
-  name: # TODO: nombre del StatefulSet
-  namespace: # TODO: namespace del proyecto
+  name: postgres
+  namespace: skill-match-lab
   labels:
-    # TODO: labels
+    app.kubernetes.io/part-of: skill-match-lab
 spec:
-  serviceName: # TODO: nombre del Service headless
-  replicas: # TODO
+  serviceName: postgres
+  replicas: 1
   selector:
     matchLabels:
-      # TODO: labels (deben coincidir con template.metadata.labels)
+      app.kubernetes.io/part-of: skill-match-lab
   template:
     metadata:
       labels:
-        # TODO: labels (las usan el Service y la NetworkPolicy)
+        app.kubernetes.io/part-of: skill-match-lab
     spec:
-      terminationGracePeriodSeconds: # TODO (opcional)
       containers:
-        - name: # TODO
-          image: # TODO (imagen:tag de Postgres)
-          imagePullPolicy: # TODO (IfNotPresent | Always | Never)
+        - name: postgres
+          image: postgres:16
+          imagePullPolicy: IfNotPresent
           ports:
-            - name: # TODO
-              containerPort: # TODO (5432)
+            - name: postgres
+              containerPort: 5432
           env:
             - name: POSTGRES_USER
               valueFrom:
                 secretKeyRef:
-                  name: # TODO: nombre del Secret
+                  name: postgres-secret
                   key: POSTGRES_USER
             - name: POSTGRES_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: # TODO: nombre del Secret
+                  name: postgres-secret
                   key: POSTGRES_PASSWORD
             - name: POSTGRES_DB
               valueFrom:
                 secretKeyRef:
-                  name: # TODO: nombre del Secret
+                  name: postgres-secret
                   key: POSTGRES_DB
             - name: PGDATA
-              value: # TODO (subdirectorio dentro del mountPath, ver pregunta guía 5)
+              value: /var/lib/postgresql/data/pgdata
           resources:
-            requests:
-              cpu: # TODO
-              memory: # TODO
-            limits:
-              cpu: # TODO
-              memory: # TODO
           volumeMounts:
-            - name: # TODO: nombre del volumeClaimTemplate
-              mountPath: # TODO (ej. /var/lib/postgresql/data)
+            - name: postgres-pvc
+              mountPath: /var/lib/postgresql/data
           readinessProbe:
             exec:
-              command: ["pg_isready", "-U", "# TODO: usuario"]
-            initialDelaySeconds: # TODO
-            periodSeconds: # TODO
+              command: ["pg_isready", "-U", "postgres"]
+            initialDelaySeconds: 10
+            periodSeconds: 5
           livenessProbe:
             exec:
-              command: ["pg_isready", "-U", "# TODO: usuario"]
-            initialDelaySeconds: # TODO
-            periodSeconds: # TODO
+              command: ["pg_isready", "-U", "postgres"]
+            initialDelaySeconds: 10
+            periodSeconds: 5
   volumeClaimTemplates:
     - metadata:
-        name: # TODO
+        name: postgres-pvc
       spec:
         accessModes: ["ReadWriteOnce"]
-        storageClassName: # TODO (omitir para usar la StorageClass por defecto)
+        storageClassName: manual
         resources:
           requests:
-            storage: # TODO
+            storage: 5Gi

@@ -1,16 +1,16 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: # TODO: nombre del Service headless (debe coincidir con spec.serviceName del StatefulSet)
-  namespace: # TODO: namespace del proyecto
+  name: postgres
+  namespace: skill-match-lab
   labels:
-    # TODO: labels
+    app.kubernetes.io/part-of: skill-match-lab
 spec:
-  clusterIP: None         # headless
+  clusterIP: None
   selector:
-    # TODO: labels de los Pods de Postgres
+    app.kubernetes.io/part-of: skill-match-lab
   ports:
-    - name: # TODO (ej. postgres)
-      port: # TODO (5432)
-      targetPort: # TODO (puerto del contenedor o su nombre)
+    - name: postgres
+      port: 5432
+      targetPort: 5432
       protocol: TCP
