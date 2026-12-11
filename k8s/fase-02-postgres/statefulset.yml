@@ -55,12 +55,14 @@ spec:
               command: ["pg_isready", "-U", "postgres"]
             initialDelaySeconds: 10
             periodSeconds: 5
+# Cada Pod del StatefulSet tendrá su propio PersistentVolumeClaim
+# No es necesario declarar un volumes en este caso
   volumeClaimTemplates:
     - metadata:
         name: postgres-pvc
       spec:
         accessModes: ["ReadWriteOnce"]
-        storageClassName: manual
+        storageClassName: local-path
         resources:
           requests:
             storage: 5Gi
