@@ -1,0 +1,6 @@
+@DolarOpportunityApi_HostAddress = http://localhost:5101
+
+GET {{DolarOpportunityApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
